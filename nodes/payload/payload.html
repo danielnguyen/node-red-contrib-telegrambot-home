@@ -146,6 +146,7 @@
 
     <h3>Outputs</h3>
     <p>The <code>msg.payload</code> will contain the response from Telegram for the corresponding <code>sendMethod</code>.</p>
+    <p>If the Telegram send fails, a Catch node can handle the error with the input message. No message is emitted on the regular output.</p>
 
     <p>Refer to <a href="https://core.telegram.org/bots/api#available-methods" target="_blank" rel="noopener noreferrer">the API documentation</a> for specific properties in the message.</p>
 </script>

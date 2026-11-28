@@ -17,6 +17,22 @@ module.exports = function(RED) {
     return [chatId, ...values, payload];
   }
 
+  async function sendPayload(node, msg, sendMethod, args) {
+    var response;
+    try {
+      response = await node.telegramBot[sendMethod](...args);
+    } catch {
+      var error = "Telegram payload send failed";
+      utils.updateNodeStatus(node, "red", "ring", error);
+      node.error(error, msg);
+      return;
+    }
+
+    utils.updateNodeStatusSent(node);
+    msg.payload = response;
+    node.send(msg);
+  }
+
   function PayloadNode(config) {
     RED.nodes.createNode(this, config);
     var node = this;
@@ -124,11 +140,7 @@ module.exports = function(RED) {
       }
 
       if (args.length > 0) {
-        node.telegramBot[sendMethod](...args).then(function(response){
-          utils.updateNodeStatusSent(node);
-          msg.payload = response;
-          node.send(msg);
-        });
+        return sendPayload(node, msg, sendMethod, args);
       } else {
         node.warn("empty arguments after parsing payload");
       }
