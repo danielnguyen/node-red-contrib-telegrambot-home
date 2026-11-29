@@ -59,7 +59,7 @@ module.exports = function(RED) {
               var hint;
 
               if (error.message == "ETELEGRAM: 401 Unauthorized") {
-                hint = `Please check that your bot token is valid: ${node.token}`;
+                hint = "Please check that your bot token is valid.";
                 stopPolling = true;
               } else if (error.message.includes("ETIMEDOUT")) {
                 hint = "Timeout connecting to server. Trying again.";
