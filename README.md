@@ -52,6 +52,7 @@ You can view detailed documentation for the nodes via the node-red info pane. Ju
 
 Route messages based on a response from a user via Telegram
 
+[Example](examples/switch.json)
 ![](images/TelegramSwitchFlow.png?raw=true "Switch Flow")
 ![](images/TelegramSwitchBotMessage.png?raw=true "Telegram Message")
 
@@ -59,6 +60,7 @@ Route messages based on a response from a user via Telegram
 
 Send a notification to a user via Telegram
 
+[Example](examples/notify.json)
 ![](images/TelegramNotifyFlow.png?raw=true "Notify Flow")
 ![](images/TelegramNotifyBotMessage.png?raw=true "Telegram Message")
 
@@ -70,12 +72,14 @@ All of the [Telegram API methods](https://core.telegram.org/bots/api#available-m
 
 #### Static
 
+[Example](examples/payload-static.json)
 ![](images/TelegramStaticPayloadFlow.png?raw=true "Static Payload Flow")
 ![](images/TelegramStaticPayloadNode.png?raw=true "Static Payload Node Properties")
 ![](images/TelegramStaticPayloadBotMessage.png?raw=true "Telegram Message")
 
 #### Dynamic
 
+[Example](examples/payload-dynamic.json)
 ![](images/TelegramDynamicPayloadFlow.png?raw=true "Dynamic Payload Flow")
 ![](images/TelegramDynamicPayloadNode.png?raw=true "Dynamic Payload Function")
 ![](images/TelegramDynamicPayloadBotMessage.png?raw=true "Telegram Message")
@@ -84,6 +88,7 @@ All of the [Telegram API methods](https://core.telegram.org/bots/api#available-m
 
 Initiate a flow based on a command said in the chat
 
+[Example](examples/command.json)
 ![](images/TelegramCommandFlow.png?raw=true "Command Flow")
 ![](images/TelegramCommandBotMessage.png?raw=true "Telegram Message")
 
